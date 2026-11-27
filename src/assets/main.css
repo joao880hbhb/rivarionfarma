@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-fern-green: #437118;
+  --color-pistachio: #afd06e;
+  --color-beige: #f5f3d8;
+  --color-carolina-blue: #87aece;
+  --color-delft-blue: #1d2a62;
+  --animate-doctor-float: doctor-float 5.5s ease-in-out infinite;
+  --animate-info-float: info-float 6s ease-in-out infinite;
+}
+
+@keyframes doctor-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes info-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* Scroll reveal — memakai properti `translate` (bukan `transform`)
+   agar tidak menimpa animasi float dan utilitas transform Tailwind. */
+.reveal {
+  opacity: 0;
+  translate: var(--reveal-x, 0) var(--reveal-y, 22px);
+  transition:
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    translate 650ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
