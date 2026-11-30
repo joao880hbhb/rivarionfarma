@@ -57,8 +57,8 @@ const activeMobileDropdown = ref<string | null>(null)
 const isActive = (to?: string) => {
   if (!to) return false
 
-  const [pathWithQuery, hash] = to.split('#')
-  const [path, queryString] = pathWithQuery.split('?')
+  const [pathWithQuery = '', hash = ''] = to.split('#')
+  const [path = '', queryString = ''] = pathWithQuery.split('?')
 
   if (path && path !== route.path) return false
 
