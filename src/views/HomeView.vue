@@ -464,7 +464,7 @@ function resetForm() {
             <AppIcon name="layers" :size="21" />
           </span>
           <p class="mt-5 text-3xl font-extrabold tracking-tight text-delft-blue">
-            {{ Math.floor(3 * statsProgress) }}
+            {{ Math.floor(4 * statsProgress) }}
           </p>
           <h3 class="mt-1 text-sm font-semibold text-slate-600">Kategori Sediaan</h3>
         </article>
