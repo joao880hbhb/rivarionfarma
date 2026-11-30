@@ -19,6 +19,7 @@ const menuItems: MenuItem[] = [
     title: 'About',
     children: [
       { title: 'Company Profile', to: '/company-profile' },
+      { title: 'Filosofi Logo', to: '/logo-philosophy' },
       { title: 'Struktur Organisasi', to: '/struktur-organisasi' },
       { title: 'Our History', to: '/our-history' },
       { title: 'Vision & Mission', to: '/vision-mission' },
@@ -27,23 +28,24 @@ const menuItems: MenuItem[] = [
   {
     title: 'Produk',
     children: [
-      { title: 'Obat Resep', to: '/#obat-resep' },
-      { title: 'Obat Bebas & Terbatas', to: '/#obat-bebas' },
-      { title: 'Suplemen Kesehatan', to: '/#suplemen-kesehatan' },
-      { title: 'Perawatan Kulit', to: '/#perawatan-kulit' },
+      { title: 'Semua Produk', to: '/products' },
+      { title: 'Obat Resep', to: '/products?kategori=ethical' },
+      { title: 'Obat Bebas & Terbatas', to: '/products?kategori=otc' },
+      { title: 'Suplemen Kesehatan', to: '/products?kategori=supplements' },
+      { title: 'Perawatan Kulit', to: '/products?kategori=skincare' },
     ],
   },
   {
     title: 'Services',
     children: [
-      { title: 'All Services', to: '/#product-categories' },
-      { title: 'Contract Manufacturing', to: '/#contact' },
-      { title: 'Export Solution', to: '/#contact' },
-      { title: 'MAH Service', to: '/#contact' },
+      { title: 'All Services', to: '/services' },
+      { title: 'Contract Manufacturing', to: '/services#contract-manufacturing' },
+      { title: 'Export Solution', to: '/services#export-solution' },
+      { title: 'MAH Service', to: '/services#mah-service' },
     ],
   },
-  { title: 'CSR', to: '/#csr' },
-  { title: 'Contact', to: '/#contact' },
+  { title: 'CSR', to: '/csr' },
+  { title: 'Contact', to: '/contact' },
 ]
 
 const route = useRoute()
@@ -54,10 +56,25 @@ const activeMobileDropdown = ref<string | null>(null)
 
 const isActive = (to?: string) => {
   if (!to) return false
-  const [path, hash] = to.split('#')
+
+  const [pathWithQuery, hash] = to.split('#')
+  const [path, queryString] = pathWithQuery.split('?')
+
   if (path && path !== route.path) return false
-  if (!hash) return true
-  return route.hash === `#${hash}` || (!route.hash && path === '/' && hash === 'home')
+
+  if (hash) {
+    const hashMatches = route.hash === `#${hash}`
+    if (!hashMatches && !(path === '/' && !route.hash && hash === 'home')) return false
+  }
+
+  // Filter katalog memakai query `kategori`; beda kategori tidak dianggap aktif.
+  const expectedKategori = queryString ? new URLSearchParams(queryString).get('kategori') : null
+  const currentKategori = Array.isArray(route.query.kategori)
+    ? route.query.kategori[0]
+    : route.query.kategori
+  if (expectedKategori !== currentKategori) return false
+
+  return true
 }
 
 const isParentActive = (item: MenuItem) => !!item.children?.some((child) => isActive(child.to))

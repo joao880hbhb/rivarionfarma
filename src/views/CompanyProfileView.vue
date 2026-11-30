@@ -194,6 +194,13 @@ const functions = [
           <AppIcon name="compass" :size="16" />
           Visi & Misi
         </RouterLink>
+        <RouterLink
+          to="/logo-philosophy"
+          class="inline-flex items-center gap-2.5 rounded-[.65rem] border border-fern-green/30 px-5 py-3 text-sm font-bold text-fern-green transition hover:bg-fern-green hover:text-white"
+        >
+          <AppIcon name="palette" :size="16" />
+          Filosofi Logo
+        </RouterLink>
       </div>
     </div>
   </section>

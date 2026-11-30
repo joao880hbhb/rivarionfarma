@@ -8,6 +8,7 @@ const board = {
   description:
     'Mengawasi kebijakan, kinerja, dan tata kelola perusahaan serta memberikan arahan strategis kepada Direktur Utama.',
   photoBg: 'bg-[#eaf0dc]',
+  photo: '/organisasi/komisaris.jpg',
 }
 
 const president = {
@@ -16,6 +17,7 @@ const president = {
   description:
     'Memimpin strategi, kebijakan, dan seluruh kegiatan perusahaan serta mengoordinasikan setiap direktorat.',
   photoBg: 'bg-white/10',
+  photo: '/organisasi/dirut.jpg',
 }
 
 const directors = [
@@ -24,6 +26,7 @@ const directors = [
     division: 'Technical & Operational Division',
     description: 'Pengembangan, produksi, dan pengawasan mutu.',
     photoBg: 'bg-[#eaf0dc]',
+    photo: '/organisasi/dir%20teknik.jpg',
     accent: 'bg-fern-green',
   },
   {
@@ -31,6 +34,7 @@ const directors = [
     division: 'Commercial Division',
     description: 'Pemasaran, pengadaan, penjualan, dan distribusi.',
     photoBg: 'bg-[#e8eef5]',
+    photo: '/organisasi/dir%20kom.jpg',
     accent: 'bg-delft-blue',
   },
   {
@@ -38,6 +42,7 @@ const directors = [
     division: 'Finance & General Affairs Division',
     description: 'Keuangan, legalitas, SDM, dan administrasi.',
     photoBg: 'bg-beige',
+    photo: '/organisasi/dir%20uang.jpg',
     accent: 'bg-carolina-blue',
   },
 ]
@@ -48,7 +53,7 @@ const directorates = [
     division: 'Technical & Operational Division',
     icon: 'factory',
     accent: 'bg-fern-green',
-    photo: '/home/utama.jpg',
+    photo: '/organisasi/dir%20teknik.jpg',
     contain: false,
     departments: [
       { icon: 'shield-check', name: 'Quality Assurance (QA)', note: 'Penjaminan mutu' },
@@ -68,7 +73,7 @@ const directorates = [
     division: 'Commercial Division',
     icon: 'truck',
     accent: 'bg-delft-blue',
-    photo: '/tentangkami.jpg',
+    photo: '/organisasi/dir%20kom.jpg',
     contain: false,
     departments: [
       { icon: 'wallet', name: 'Purchasing & Marketing', note: 'Pengadaan dan pemasaran' },
@@ -81,8 +86,8 @@ const directorates = [
     division: 'Finance & General Affairs Division',
     icon: 'scale',
     accent: 'bg-carolina-blue',
-    photo: '/home/header.png',
-    contain: true,
+    photo: '/organisasi/dir%20uang.jpg',
+    contain: false,
     departments: [
       { icon: 'scale', name: 'Legal & Registration', note: 'Legalitas dan registrasi produk' },
       { icon: 'wallet', name: 'Finance & Accounting', note: 'Keuangan dan akuntansi' },
@@ -129,7 +134,7 @@ const directorates = [
           <article class="flex flex-col gap-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-delft-blue/5 sm:flex-row sm:items-center sm:p-7">
             <div class="mx-auto shrink-0 sm:mx-0">
               <div class="grid size-24 place-items-center overflow-hidden rounded-full ring-4 ring-pistachio/25" :class="board.photoBg">
-                <img class="size-full object-contain object-bottom" src="/home/header.png" :alt="'Ilustrasi profil ' + board.name" />
+                <img class="size-full object-cover object-top" :src="board.photo" :alt="'Foto ' + board.name" />
               </div>
             </div>
             <div class="text-center sm:text-left">
@@ -146,7 +151,7 @@ const directorates = [
           <article class="flex flex-col gap-5 rounded-3xl bg-delft-blue p-6 text-white shadow-xl shadow-delft-blue/20 sm:flex-row sm:items-center sm:p-7">
             <div class="mx-auto shrink-0 sm:mx-0">
               <div class="grid size-24 place-items-center overflow-hidden rounded-full ring-4 ring-pistachio/20" :class="president.photoBg">
-                <img class="size-full object-contain object-bottom" src="/home/header.png" :alt="'Ilustrasi profil ' + president.name" />
+                <img class="size-full object-cover object-top" :src="president.photo" :alt="'Foto ' + president.name" />
               </div>
             </div>
             <div class="text-center sm:text-left">
@@ -188,7 +193,7 @@ const directorates = [
           class="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-lg shadow-delft-blue/5 lg:before:absolute lg:before:-top-10 lg:before:left-1/2 lg:before:h-10 lg:before:w-px lg:before:bg-fern-green/30 lg:before:content-[''] lg:overflow-visible"
         >
           <div class="mx-auto grid size-24 place-items-center overflow-hidden rounded-full ring-4 ring-pistachio/20" :class="dir.photoBg">
-            <img class="size-full object-contain object-bottom" src="/home/header.png" :alt="'Ilustrasi profil ' + dir.name" />
+            <img class="size-full object-cover object-top" :src="dir.photo" :alt="'Foto ' + dir.name" />
           </div>
           <div class="mt-5">
             <div class="mx-auto mb-4 h-1 w-12 rounded-full" :class="dir.accent"></div>

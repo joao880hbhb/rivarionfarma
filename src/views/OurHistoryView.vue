@@ -44,7 +44,7 @@ const portfolio = [
   { label: 'Suspensi', icon: 'beaker' },
   { label: 'Sediaan topikal', icon: 'tube' },
   { label: 'Produk antikoagulan', icon: 'heart-pulse' },
-  { label: 'Alat kesehatan', icon: 'stethoscope' },
+  { label: 'Perawatan kulit', icon: 'sparkles' },
 ]
 </script>
 
@@ -123,7 +123,7 @@ const portfolio = [
           <p class="mt-4 text-sm leading-[1.9] text-slate-600">
             Portofolio perusahaan mencakup berbagai produk farmasi, mulai dari tablet, tablet salut,
             kapsul, sirup, suspensi, hingga sediaan topikal, serta pengembangan produk antikoagulan dan
-            alat kesehatan.
+            lini perawatan kulit.
           </p>
           <p class="mt-4 text-sm leading-[1.9] text-slate-600">
             Melalui inovasi, integritas, dan komitmen terhadap mutu, Rivarion Farma terus melangkah

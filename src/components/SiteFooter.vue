@@ -50,11 +50,14 @@
 const footerLinks = [
   { title: 'Home', to: '/#home' },
   { title: 'Company Profile', to: '/company-profile' },
+  { title: 'Filosofi Logo', to: '/logo-philosophy' },
   { title: 'Our History', to: '/our-history' },
   { title: 'Visi & Misi', to: '/vision-mission' },
   { title: 'Struktur Organisasi', to: '/struktur-organisasi' },
+  { title: 'Katalog Produk', to: '/products' },
   { title: 'Kategori Produk', to: '/#product-categories' },
-  { title: 'CSR', to: '/#csr' },
-  { title: 'Kontak', to: '/#contact' },
+  { title: 'Layanan', to: '/services' },
+  { title: 'CSR', to: '/csr' },
+  { title: 'Kontak', to: '/contact' },
 ]
 </script>

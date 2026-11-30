@@ -10,6 +10,7 @@ const board = {
   name: 'Dewan Komisaris',
   description:
     'Mengawasi kebijakan, kinerja, dan tata kelola perusahaan serta memberikan arahan strategis kepada Direktur Utama.',
+  photo: '/organisasi/komisaris.jpg',
 }
 
 const president = {
@@ -17,24 +18,28 @@ const president = {
   name: 'Direktur Utama',
   description:
     'Memimpin strategi, kebijakan, dan seluruh kegiatan perusahaan serta mengoordinasikan setiap direktorat.',
+  photo: '/organisasi/dirut.jpg',
 }
 
 const directors = [
   {
     name: 'Direktur Teknik & Operasional',
     description: 'Pengembangan, produksi, dan pengawasan mutu.',
+    photo: '/organisasi/dir%20teknik.jpg',
     accent: 'bg-fern-green',
     photoBg: 'bg-[#eaf0dc]',
   },
   {
     name: 'Direktur Komersial',
     description: 'Pemasaran, pengadaan, penjualan, dan distribusi.',
+    photo: '/organisasi/dir%20kom.jpg',
     accent: 'bg-delft-blue',
     photoBg: 'bg-[#e8eef5]',
   },
   {
     name: 'Direktur Keuangan & Umum',
     description: 'Keuangan, legalitas, SDM, dan administrasi.',
+    photo: '/organisasi/dir%20uang.jpg',
     accent: 'bg-carolina-blue',
     photoBg: 'bg-beige',
   },
@@ -101,6 +106,18 @@ const products = [
 ]
 const activeProductId = ref('obat-resep')
 const activeProduct = computed(() => products.find((p) => p.id === activeProductId.value))
+
+/* Kategori di beranda memakai anchor, katalog memakai query `kategori`. */
+const catalogCategoryByHomeId = {
+  'obat-resep': 'ethical',
+  'obat-bebas': 'otc',
+  'suplemen-kesehatan': 'supplements',
+  'perawatan-kulit': 'skincare',
+}
+const catalogPath = computed(
+  () => `/products?kategori=${catalogCategoryByHomeId[activeProductId.value]}`,
+)
+
 const route = useRoute()
 
 watch(
@@ -161,17 +178,20 @@ const initiatives = [
     title: 'Edukasi Kesehatan',
     description:
       'Mendorong pemahaman masyarakat tentang kesehatan dan penggunaan produk secara bijak.',
+    image: '/home/Edukasi%20Kesehatan.jpg',
     icon: 'M4 5h16v12H4zM8 21h8M12 17v4M8 9h8M8 13h5',
   },
   {
     title: 'Kepedulian Masyarakat',
     description: 'Membangun kolaborasi yang memberi dampak positif bagi komunitas di sekitar.',
+    image: '/home/Kepedulian%20Masyarakat.png',
     icon: 'M12 21s-7-4.2-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.8-7 10-7 10ZM9 12h6M12 9v6',
   },
   {
     title: 'Lingkungan Berkelanjutan',
     description:
       'Mengupayakan kebiasaan dan proses yang lebih bertanggung jawab terhadap lingkungan.',
+    image: '/home/Lingkungan%20Berkelanjutan.png',
     icon: 'M19.5 4.5c-8 0-13 3.5-13 9a6 6 0 0 0 6 6c5.5 0 7-7 7-15ZM4 21c2-5 5-8 10-11',
   },
 ]
@@ -268,7 +288,7 @@ function resetForm() {
           class="mt-7 flex flex-wrap items-center gap-6 max-[900px]:justify-center max-[520px]:mt-5 max-[520px]:gap-4"
         >
           <RouterLink
-            to="/#obat-resep"
+            to="/products"
             class="inline-flex min-h-[3.15rem] items-center justify-center gap-3 rounded-[.65rem] bg-fern-green px-5 py-3 text-sm font-bold text-white shadow-lg shadow-fern-green/20 transition duration-200 hover:-translate-y-0.5 hover:bg-delft-blue"
           >
             Jelajahi Produk
@@ -476,10 +496,10 @@ function resetForm() {
 
       <div v-reveal="{ delay: 120 }" class="mt-8 flex justify-center">
         <RouterLink
-          to="/#product-categories"
+          to="/products"
           class="inline-flex items-center gap-2.5 rounded-[.65rem] bg-fern-green px-5 py-3 text-sm font-bold text-white shadow-lg shadow-fern-green/20 transition hover:bg-delft-blue"
         >
-          Jelajahi Produk
+          Lihat Katalog Lengkap
           <AppIcon name="arrow-right" :size="17" />
         </RouterLink>
       </div>
@@ -754,9 +774,9 @@ function resetForm() {
                 class="grid size-24 place-items-center overflow-hidden rounded-full bg-[#eaf0dc] ring-4 ring-pistachio/25"
               >
                 <img
-                  class="size-full object-contain object-bottom"
-                  src="/home/header.png"
-                  :alt="'Ilustrasi profil ' + board.name"
+                  class="size-full object-cover object-top"
+                  :src="board.photo"
+                  :alt="'Foto ' + board.name"
                 />
               </div>
             </div>
@@ -785,9 +805,9 @@ function resetForm() {
                 class="grid size-24 place-items-center overflow-hidden rounded-full bg-white/10 ring-4 ring-pistachio/20"
               >
                 <img
-                  class="size-full object-contain object-bottom"
-                  src="/home/header.png"
-                  :alt="'Ilustrasi profil ' + president.name"
+                  class="size-full object-cover object-top"
+                  :src="president.photo"
+                  :alt="'Foto ' + president.name"
                 />
               </div>
             </div>
@@ -821,9 +841,9 @@ function resetForm() {
               :class="director.photoBg"
             >
               <img
-                class="size-full object-contain object-bottom"
-                src="/home/header.png"
-                :alt="'Ilustrasi profil ' + director.name"
+                class="size-full object-cover object-top"
+                :src="director.photo"
+                :alt="'Foto ' + director.name"
               />
             </div>
             <div class="mt-5">
@@ -979,21 +999,23 @@ function resetForm() {
               </li>
             </ul>
 
-            <a
-              href="#contact"
-              class="mt-10 inline-flex w-fit items-center gap-2.5 rounded-[.65rem] bg-delft-blue px-5 py-3 text-sm font-bold text-white shadow-lg shadow-delft-blue/20 transition duration-200 hover:-translate-y-0.5 hover:bg-fern-green"
-              @click="askAbout(activeProduct.name)"
-            >
-              Tanyakan {{ activeProduct.name }}
-              <svg class="w-4 stroke-current" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path
-                  d="M4.167 10h11.666M10 4.167 15.833 10 10 15.833"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="1.7"
-                />
-              </svg>
-            </a>
+            <div class="mt-10 flex flex-wrap items-center gap-4">
+              <RouterLink
+                :to="catalogPath"
+                class="inline-flex w-fit items-center gap-2.5 rounded-[.65rem] bg-fern-green px-5 py-3 text-sm font-bold text-white shadow-lg shadow-fern-green/20 transition duration-200 hover:-translate-y-0.5 hover:bg-delft-blue"
+              >
+                Lihat produk di katalog
+                <AppIcon name="arrow-right" :size="16" />
+              </RouterLink>
+              <a
+                href="#contact"
+                class="inline-flex w-fit items-center gap-2.5 text-sm font-semibold text-delft-blue transition hover:text-fern-green"
+                @click="askAbout(activeProduct.name)"
+              >
+                Tanyakan {{ activeProduct.name }}
+                <AppIcon name="arrow-right" :size="16" />
+              </a>
+            </div>
           </div>
 
           <!-- ilustrasi: ikon besar dengan cincin orbit -->
@@ -1087,7 +1109,7 @@ function resetForm() {
           v-for="(item, index) in initiatives"
           :key="item.title"
           v-reveal="{ delay: index * 90, x: 18 }"
-          class="relative flex gap-5"
+          class="group relative flex gap-5"
         >
           <span
             class="relative z-10 grid size-[3.4rem] shrink-0 place-items-center rounded-full border border-pistachio/40 bg-delft-blue text-pistachio ring-8 ring-delft-blue"
@@ -1102,8 +1124,22 @@ function resetForm() {
             </svg>
           </span>
           <div
-            class="flex-1 rounded-2xl border border-white/15 bg-white/[.07] p-6 transition duration-200 hover:border-pistachio/40 hover:bg-white/[.1] max-[520px]:p-5"
+            class="flex-1 overflow-hidden rounded-2xl border border-white/15 bg-white/[.07] p-6 transition duration-200 hover:border-pistachio/40 hover:bg-white/[.1] max-[520px]:p-5"
           >
+            <div
+              class="relative mb-5 h-44 overflow-hidden rounded-xl border border-white/10 bg-white/5 max-[520px]:h-40"
+            >
+              <img
+                :src="item.image"
+                :alt="`Dokumentasi kegiatan ${item.title}`"
+                loading="lazy"
+                class="size-full object-cover transition duration-500 group-hover:scale-105"
+              />
+              <span
+                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-delft-blue/65 via-delft-blue/5 to-transparent"
+                aria-hidden="true"
+              ></span>
+            </div>
             <h3 class="text-lg font-bold text-white">{{ item.title }}</h3>
             <p class="mt-2 text-sm leading-relaxed text-white/75">{{ item.description }}</p>
           </div>
